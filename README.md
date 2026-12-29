@@ -1,4 +1,4 @@
-JFR JdbcTemplate [![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.marschall/jfr-jdbctemplate/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.marschall/jfr-jdbctemplate) [![Javadocs](https://www.javadoc.io/badge/com.github.marschall/jfr-jdbctemplate.svg)](https://www.javadoc.io/doc/com.github.marschall/jfr-jdbctemplate)
+JFR JdbcTemplate [![Maven Central](https://img.shields.io/maven-central/v/com.github.marschall/jfr-jdbctemplate?color=31c653&label=maven%20central)](https://central.sonatype.com/artifact/com.github.marschall/jfr-jdbctemplate) [![JavaDoc](https://www.javadoc.io/badge/com.github.marschall/jfr-jdbctemplate.svg?color=31c653)](https://www.javadoc.io/doc/com.github.marschall/jfr-jdbctemplate)  [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/marschall/jfr-jdbctemplate/badge)](https://scorecard.dev/viewer/?uri=github.com/marschall/jfr-jdbctemplate)
 ================
 
 An implementation of Spring [JdbcTemplate](https://docs.spring.io/spring/docs/current/spring-framework-reference/data-access.html#jdbc) that generates [Flight Recorder](https://openjdk.java.net/jeps/328) events.
