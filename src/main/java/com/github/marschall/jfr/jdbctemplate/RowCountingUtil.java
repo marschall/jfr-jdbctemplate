@@ -1,9 +1,13 @@
 package com.github.marschall.jfr.jdbctemplate;
 
 import java.lang.reflect.Array;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Collection;
 import java.util.Map;
+
+import org.springframework.jdbc.core.RowMapper;
 
 final class RowCountingUtil {
 
@@ -48,6 +52,30 @@ final class RowCountingUtil {
       count += i;
     }
     return count;
+  }
+
+  static final class CountingRowMapper<T> implements RowMapper<T> {
+
+    private long count;
+
+    private final RowMapper<T> delegate;
+
+    CountingRowMapper(RowMapper<T> delegate) {
+      this.delegate = delegate;
+      this.count = 0L;
+    }
+
+    @Override
+    public T mapRow(ResultSet rs, int rowNum) throws SQLException {
+      T result = this.delegate.mapRow(rs, rowNum);
+      this.count += 1L;
+      return result;
+    }
+
+    long getRowCount() {
+      return this.count;
+    }
+
   }
 
 }
