@@ -433,12 +433,14 @@ public final class JfrNamedParameterJdbcOperations implements NamedParameterJdbc
 
   @Override
   public <T> Stream<T> queryForStream(String sql, Map<String, ?> paramMap, RowMapper<T> rowMapper) throws DataAccessException {
+    RowCountingUtil.CountingRowMapper<T> countingRowMapper = new RowCountingUtil.CountingRowMapper<>(rowMapper);
     JdbcNamedEvent event = new JdbcNamedEvent();
     event.setOperationName("queryForStream");
     event.setQuery(sql);
     event.begin();
-    return this.delegate.queryForStream(sql, paramMap, rowMapper)
+    return this.delegate.queryForStream(sql, paramMap, countingRowMapper)
             .onClose(() -> {
+              event.setRowCount(countingRowMapper.getRowCount());
               event.end();
               event.commit();
             });
@@ -446,12 +448,14 @@ public final class JfrNamedParameterJdbcOperations implements NamedParameterJdbc
 
   @Override
   public <T> Stream<T> queryForStream(String sql, SqlParameterSource paramSource, RowMapper<T> rowMapper) throws DataAccessException {
+    RowCountingUtil.CountingRowMapper<T> countingRowMapper = new RowCountingUtil.CountingRowMapper<>(rowMapper);
     JdbcNamedEvent event = new JdbcNamedEvent();
     event.setOperationName("queryForStream");
     event.setQuery(sql);
     event.begin();
-    return this.delegate.queryForStream(sql, paramSource, rowMapper)
+    return this.delegate.queryForStream(sql, paramSource, countingRowMapper)
             .onClose(() -> {
+              event.setRowCount(countingRowMapper.getRowCount());
               event.end();
               event.commit();
             });
